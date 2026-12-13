@@ -27,11 +27,12 @@ if(f&&out){
  f.addEventListener('change',prog);prog();
  let lastSec=null;
  /* radar con los sectores del propio formulario */
- const ecos=[['edif',30,.82],['auto',90,.56],['ener',150,.84],['agro',210,.62],['sani',270,.8],['indu',330,.58]];
- const nombre=v=>{const i=f.querySelector('input[name=sec][value="'+v+'"]');return i&&i.nextElementSibling?i.nextElementSibling.textContent:''};
+ /* sectores en el anillo exterior y lo que os quita tiempo en el interior, intercalados para que no se pisen */
+ const ecos=[['sec','edif',30,.86],['dol','docs',62,.52],['sec','auto',96,.7],['dol','clientes',128,.4],['sec','ener',160,.86],['dol','plan',196,.56,'r'],['sec','agro',226,.8],['dol','inf',258,.42],['sec','sani',290,.86],['dol','mant',322,.56,'r'],['sec','indu',350,.66]];
+ const nombre=(n,v)=>{const i=f.querySelector('input[name='+n+'][value="'+v+'"]');return i&&i.nextElementSibling?i.nextElementSibling.textContent:''};
  const radar=()=>{const r=document.createElement('div');r.className='rdr';r.setAttribute('aria-hidden','true');
-  r.innerHTML='<i class="rg"></i><i class="rx"></i><i class="sw"></i><i class="cn"></i>'+ecos.map(([v,a,d])=>{const t=a*Math.PI/180,x=50+Math.sin(t)*d*50,y=50-Math.cos(t)*d*50;return '<b class="'+(x<50?'l':'')+'" style="--x:'+x.toFixed(1)+'%;--y:'+y.toFixed(1)+'%;--d:calc(var(--T) * '+(a/360).toFixed(3)+')"><span></span></b>'}).join('');
-  r.querySelectorAll('b span').forEach((s,i)=>{s.textContent=nombre(ecos[i][0])});return r};
+  r.innerHTML='<i class="gl"></i><i class="rg"></i><i class="rx"></i><i class="tk"></i><i class="rm"></i><i class="pu"></i><i class="pu p2"></i><i class="sw"></i><i class="ln"></i><i class="cn"></i>'+ecos.map(([n,v,a,d,s])=>{const t=a*Math.PI/180,x=50+Math.sin(t)*d*50,y=50-Math.cos(t)*d*50;return '<b class="'+(s==='r'?'r ':x<50?'l ':'')+(n==='dol'?'p':'')+'" style="--x:'+x.toFixed(1)+'%;--y:'+y.toFixed(1)+'%;--d:calc(var(--T) * '+(a/360).toFixed(3)+')"><span></span></b>'}).join('');
+  r.querySelectorAll('b span').forEach((s,i)=>{s.textContent=nombre(ecos[i][0],ecos[i][1])});return r};
  const ponRadar=()=>{if(out.querySelector('.empty')&&!out.querySelector('.rdr'))out.appendChild(radar())};
  ponRadar();
  new MutationObserver(()=>{ponRadar();
