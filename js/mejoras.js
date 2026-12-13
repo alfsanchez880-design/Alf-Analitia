@@ -7,3 +7,13 @@ if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.addEventListener('visibilitychange',()=>{document.hidden?v.pause():play()});
 }
 }
+
+/* FAQ en tarjetas: la respuesta se despliega con suavidad y al abrir una pregunta se cierra la anterior */
+{
+const ds=[...document.querySelectorAll('#faq .faq details')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ds.forEach(d=>{const p=d.querySelector('p');if(!p)return;const b=document.createElement('div');b.className='fa-b';p.before(b);b.appendChild(p)});
+function openD(d){const b=d.querySelector('.fa-b');d.open=true;if(RM||!b)return;b.style.height='0px';requestAnimationFrame(()=>{b.style.height=b.scrollHeight+'px';b.addEventListener('transitionend',()=>{b.style.height=''},{once:true})})}
+function closeD(d){const b=d.querySelector('.fa-b');if(RM||!b){d.open=false;return}b.style.height=b.scrollHeight+'px';requestAnimationFrame(()=>{b.style.height='0px';b.addEventListener('transitionend',()=>{d.open=false;b.style.height=''},{once:true})})}
+ds.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();if(d.open)closeD(d);else{ds.forEach(o=>{if(o!==d&&o.open)closeD(o)});openD(d)}}));
+}

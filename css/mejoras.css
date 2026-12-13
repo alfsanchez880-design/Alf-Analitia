@@ -30,3 +30,25 @@
 body:after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.22;background:url(../img/grano.png);transform:translateZ(0)}
 
 @media(prefers-reduced-motion:reduce){.pv-hero video{display:none}}
+
+/* FAQ · el título se queda fijo a la izquierda mientras bajas por las preguntas, con una órbita de luz */
+@media(min-width:981px){
+#faq .faq>div:first-child{position:sticky;top:110px}
+#faq .faq>div:first-child:after{content:'';display:block;width:min(280px,80%);aspect-ratio:1;margin-top:44px;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0 62%,#2476ff 84%,#00e4d7 97%,transparent 100%),repeating-radial-gradient(circle,#7fe9e31f 0 1px,transparent 1.5px 34px);
+ -webkit-mask:radial-gradient(circle,transparent 0 30%,#000 30.5% 31.5%,transparent 32.5% 44%,#000 44.5% 45.8%,transparent 46.8% 58%,#000 58.5% 60%,transparent 61%);
+ mask:radial-gradient(circle,transparent 0 30%,#000 30.5% 31.5%,transparent 32.5% 44%,#000 44.5% 45.8%,transparent 46.8% 58%,#000 58.5% 60%,transparent 61%);
+ animation:faqOrb 14s linear infinite;filter:drop-shadow(0 0 10px #00e4d766)}
+}
+@keyframes faqOrb{to{transform:rotate(360deg)}}
+
+/* FAQ · cada pregunta es una tarjeta que se abre con suavidad; al abrir una se cierra la anterior */
+#faq .faq details{border:1px solid #ffffff12;border-radius:16px;background:#ffffff05;padding:0 22px;margin-bottom:10px;transition:border-color .3s,background .3s,box-shadow .3s}
+#faq .faq details:hover{border-color:#7fe9e340}
+#faq .faq details[open]{border-color:#00e4d755;background:linear-gradient(160deg,#08233a,#060b12 70%);box-shadow:0 18px 40px -24px #00e4d766}
+#faq .faq summary{padding:18px 0}
+#faq .faq details[open] summary:after{background:linear-gradient(100deg,#2476ff,#00e4d7);color:#00141a;border-color:transparent}
+#faq .faq .fa-b{overflow:hidden;transition:height .38s cubic-bezier(.2,.7,.2,1)}
+#faq .faq .fa-b p{padding-bottom:20px}
+
+@media(prefers-reduced-motion:reduce){#faq .faq>div:first-child:after{animation:none!important}}
