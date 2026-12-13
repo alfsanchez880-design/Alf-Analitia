@@ -26,7 +26,15 @@ if(f&&out){
  const prog=()=>{const n=fs.filter(x=>x.querySelector('input:checked')).length;f.style.setProperty('--dp',(n/fs.length).toFixed(3))};
  f.addEventListener('change',prog);prog();
  let lastSec=null;
- new MutationObserver(()=>{
+ /* radar con los sectores del propio formulario */
+ const ecos=[['edif',30,.82],['auto',90,.56],['ener',150,.84],['agro',210,.62],['sani',270,.8],['indu',330,.58]];
+ const nombre=v=>{const i=f.querySelector('input[name=sec][value="'+v+'"]');return i&&i.nextElementSibling?i.nextElementSibling.textContent:''};
+ const radar=()=>{const r=document.createElement('div');r.className='rdr';r.setAttribute('aria-hidden','true');
+  r.innerHTML='<i class="rg"></i><i class="rx"></i><i class="sw"></i><i class="cn"></i>'+ecos.map(([v,a,d])=>{const t=a*Math.PI/180,x=50+Math.sin(t)*d*50,y=50-Math.cos(t)*d*50;return '<b class="'+(x<50?'l':'')+'" style="--x:'+x.toFixed(1)+'%;--y:'+y.toFixed(1)+'%;--d:calc(var(--T) * '+(a/360).toFixed(3)+')"><span></span></b>'}).join('');
+  r.querySelectorAll('b span').forEach((s,i)=>{s.textContent=nombre(ecos[i][0])});return r};
+ const ponRadar=()=>{if(out.querySelector('.empty')&&!out.querySelector('.rdr'))out.appendChild(radar())};
+ ponRadar();
+ new MutationObserver(()=>{ponRadar();
   const bar=out.querySelector('.mbar i');const sec=(new FormData(f)).get('sec');
   if(!bar){lastSec=null;out.classList.remove('dr-in');return}
   const w=bar.style.width;bar.style.transition='none';bar.style.width='0%';bar.offsetWidth;bar.style.transition='';bar.style.width=w;

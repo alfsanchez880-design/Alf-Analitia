@@ -18,7 +18,7 @@ y abre http://localhost:8000. Abrir `index.html` con doble clic también funcion
 - Grano de película muy fino (`img/grano.png`).
 - Fluidez: la animación de la A y el vídeo se pausan cuando no están a la vista, y el eco de los titulares solo se calcula en los visibles.
 - FAQ: el título se queda fijo a la izquierda con una órbita de luz, y cada pregunta es una tarjeta que se abre con suavidad (una abierta cada vez).
-- Detector de oportunidades: barra de progreso de las cuatro preguntas, respuestas elegidas resaltadas con check, radar mientras no hay sector y resultado que entra en cascada.
+- Detector de oportunidades: barra de progreso de las cuatro preguntas, respuestas elegidas resaltadas con check, radar que va descubriendo los sectores mientras no hay ninguno elegido y resultado que entra en cascada.
 - Las imágenes de «Cuatro servicios, un solo equipo» y la A se muestran aunque el navegador bloquee la lectura de píxeles.
 
 Estilos y script de estas mejoras: `css/mejoras.css` y `js/mejoras.js`.
