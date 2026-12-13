@@ -24,3 +24,10 @@ y abre http://localhost:8000. Abrir `index.html` con doble clic también funcion
 Estilos y script de estas mejoras: `css/mejoras.css` y `js/mejoras.js`.
 
 Vídeo de fondo: biblioteca gratuita de motionsites.ai/backgrounds.
+
+## Seguridad (diciembre de 2026)
+- `_headers`: cabeceras para Cloudflare Pages (CSP estricta, HSTS, anti-iframe, nosniff, COOP/CORP). Solo se permiten scripts propios más Cloudflare Web Analytics y Turnstile.
+- Tipografías alojadas en `fonts/` (ya no se cargan de Google Fonts).
+- Enlaces mal formados (`#%`, `#__proto__`) ya no rompen la página ni el formulario.
+- El formulario de contacto declara `method="post" action="/api/contacto"`: si el JavaScript falla, los datos nunca acaban en la URL.
+- Sin código en línea (`onsubmit`) ni HTML construido desde texto.

@@ -115,3 +115,9 @@ body:after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opac
 @keyframes rdrCn{50%{box-shadow:0 0 0 7px #00e4d71a,0 0 24px #00e4d7,0 0 56px #00e4d788}}
 @media(max-width:560px){#detector .dr .rdr{width:56%}#detector .dr .rdr b span,#detector .dr .rdr b.p span{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){#detector .dr .rdr .sw,#detector .dr .rdr .ln,#detector .dr .rdr .tk,#detector .dr .rdr .pu,#detector .dr .rdr .cn,#detector .dr .rdr b:after,#detector .dr .rdr b span{animation:none}#detector .dr .rdr .pu{display:none}#detector .dr .rdr b{animation:none;opacity:.8}#detector .dr.dr-in>*,#detector .dr.dr-in ol li{animation:none!important}}
+
+/* Cinta de tecnologías: bucle exacto (antes saltaba 6 px en cada vuelta) y en su propia capa de GPU */
+.tkr{gap:0;will-change:transform;backface-visibility:hidden}
+.tkr li{margin-right:12px}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.tkw.off .tkr{animation-play-state:paused}

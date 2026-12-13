@@ -43,3 +43,9 @@ if(f&&out){
  }).observe(out,{childList:true});
 }
 }
+
+/* El formulario del detector no se envía nunca: solo calcula en la página (antes era un onsubmit en línea) */
+{const dq=document.getElementById('dq');if(dq)dq.addEventListener('submit',e=>e.preventDefault())}
+
+/* Cinta de tecnologías: se detiene cuando no está en pantalla */
+{const tw=document.querySelectorAll('.tkw');if(tw.length&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));tw.forEach(w=>io.observe(w))}}

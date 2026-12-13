@@ -1,3 +1,5 @@
+/* hash seguro: un enlace mal formado (#%) ya no rompe la página */
+const HASH=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}};
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -982,7 +984,7 @@ showS('edif');
 
 /* enlaces directos a cada sector (#sector-…) */
 {const MAPS={'sector-edificios':'edif','sector-automocion':'auto','sector-energia':'ener','sector-agro':'agro','sector-sanitario':'sani','sector-industria':'indu'};
- const chk=()=>{const k=MAPS[decodeURIComponent(location.hash.slice(1))];if(!k)return;const pg=document.querySelector('.page[data-page=sectores]');
+ const chk=()=>{const hh=HASH(),k=Object.prototype.hasOwnProperty.call(MAPS,hh)?MAPS[hh]:null;if(!k)return;const pg=document.querySelector('.page[data-page=sectores]');
   document.querySelectorAll('.page').forEach(p=>p.hidden=p!==pg);document.body.dataset.page='sectores';document.title='IA por sectores: edificios, industria y más | AnalytIA';
   document.querySelectorAll('#links a').forEach(a=>{const on=a.getAttribute('href')==='#sectores';a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   showS(k);requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));const t=document.querySelector('#s-'+k);goY(document.querySelector('.secs'),true);t.focus({preventScroll:true})})};
@@ -1080,7 +1082,7 @@ if(!reduced)setInterval(()=>{if(document.hidden)return;qbits=(qbits+(Math.random
 /* páginas */
 {const PG=[...document.querySelectorAll('.page')],keys=PG.map(p=>p.dataset.page);
  const TT={servicios:'Servicios de IA y automatización | AnalytIA',sectores:'IA por sectores: edificios, industria y más | AnalytIA',cuantica:'Criptografía poscuántica | AnalytIA',metodo:'Método de trabajo | AnalytIA',faq:'Preguntas frecuentes sobre IA | AnalytIA',contacto:'Contacto | AnalytIA'};
- const go=(first)=>{let h=decodeURIComponent(location.hash.slice(1))||'inicio',pg=keys.includes(h)?h:null,el=null;
+ const go=(first)=>{let h=HASH()||'inicio',pg=keys.includes(h)?h:null,el=null;
   if(h==='contenido')return;
   if(!pg){el=document.getElementById(h);const p=el&&el.closest('.page');pg=p?p.dataset.page:'inicio'}
   const pgChanged=document.body.dataset.page!==pg;

@@ -12,7 +12,7 @@ const bar=document.createElement('div');bar.className='pbar';
 const segs=P.map((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(p.querySelector('small')||p).textContent.trim());b.innerHTML='<i></i>';bar.appendChild(b);b.addEventListener('click',()=>go(i,true));return b});
 box.append(cv,slides,bar);
 /* letras del título para la entrada letra a letra (el texto no cambia) */
-P.forEach(p=>{const h=p.querySelector('h3');if(!h)return;const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=[...t].map((c,k)=>`<span class="pl" aria-hidden="true" style="--k:${k}">${c===' '?'&nbsp;':c}</span>`).join('')});
+P.forEach(p=>{const h=p.querySelector('h3');if(!h)return;const t=h.textContent;h.setAttribute('aria-label',t);h.textContent='';[...t].forEach((c,k)=>{const sp=document.createElement('span');sp.className='pl';sp.setAttribute('aria-hidden','true');sp.style.setProperty('--k',k);sp.textContent=c===' '?'\u00a0':c;h.appendChild(sp)})});
 const DUR=5200;let cur=-1,timer=0,hover=false,vis=false,chT=[];
 function go(i,user){i=(i+P.length)%P.length;if(i===cur&&!user)return;cur=i;
  P.forEach((p,j)=>{p.classList.toggle('cur',j===i);p.classList.toggle('out',j!==i&&p.classList.contains('cur'))});
