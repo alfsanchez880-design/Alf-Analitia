@@ -1,0 +1,32 @@
+/* Mejoras aprobadas el 13 dic: vídeo de la Tierra en la portada, botones con borde sutil,
+   destello en los botones y grano de película. */
+
+/* vídeo de fondo en la portada, detrás de la A y del texto */
+.pv-hero{display:block;position:absolute;inset:0;z-index:-3;pointer-events:none;background:#02050a}
+.pv-hero video{animation:pvIn 2.4s .2s ease both;position:absolute;left:0;top:var(--pv-top,20%);width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%);opacity:.72;filter:brightness(.85) saturate(.92)}
+.pv-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#030609e0 0%,#03060999 34%,#03060900 64%),linear-gradient(180deg,#030609b3 0%,#03060900 22%)}
+@media(max-width:860px){.pv-hero{--pv-top:12%}}
+@media(max-width:860px){.pv-hero:after{background:linear-gradient(180deg,#030609b3 0%,#03060933 30%,#030609cc 62%,#030609 100%)}}
+
+@keyframes pvIn{from{opacity:0;transform:scale(1.06)}to{opacity:.72;transform:none}}
+
+/* botones con borde metálico casi invisible: solo se ve al pasar el cursor */
+@media(min-width:861px){
+.links a:not(.btn){position:relative;overflow:hidden;padding:9px 16px;border-radius:8px;color:#eaf2fb;border:.5px solid #ffffff09;background:transparent;transition:border-color .35s,box-shadow .35s,background .35s}
+.links a:not(.btn):before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff29 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.links a:not(.btn):hover{border-color:#a0d8ffa6;box-shadow:0 0 18px #00e4d72e;background:linear-gradient(105deg,#06101c 0%,#123050 45%,#1d4d7a 100%)}
+.links a:not(.btn):hover:before{transform:translateX(120%)}
+.links{gap:8px}
+}
+.btn:not(.pri){border:.5px solid #ffffff0b;background:transparent;transition:border-color .35s,box-shadow .35s,background .35s}
+.btn:not(.pri):hover{border-color:#a0d8ffb3;background:linear-gradient(105deg,#06101c 0%,#123050 45%,#1d4d7a 100%);box-shadow:0 0 18px #00e4d72e}
+
+/* destello que recorre los botones al pasar el cursor */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff73 48%,transparent 76%);transform:translateX(-130%);transition:transform .65s ease}
+.btn:hover:after{transform:translateX(130%)}
+
+/* grano fino de película sobre toda la web */
+body:after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.22;background:url(../img/grano.png);transform:translateZ(0)}
+
+@media(prefers-reduced-motion:reduce){.pv-hero video{display:none}}
